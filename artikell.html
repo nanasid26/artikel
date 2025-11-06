@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artikel - Indonesia Sehat Tanpa Narkoba</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --merah: #e70000;
+            --putih: #ffffff;
+            --abu-muda: #f5f5f5;
+            --abu-tua: #333333;
+        }
+        
+        body {
+            background-color: var(--putih);
+            color: var(--abu-tua);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--merah) 0%, var(--merah) 50%, var(--putih) 50%, var(--putih) 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--putih);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--abu-tua);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--merah);
+        }
+        
+        /* Artikel Section */
+        .artikel-section {
+            padding: 60px 0;
+            background-color: var(--abu-muda);
+        }
+        
+        .artikel-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .artikel-header h1 {
+            font-size: 2.5rem;
+            color: var(--merah);
+            margin-bottom: 20px;
+        }
+        
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .meta-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .artikel-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .main-artikel {
+            background: var(--putih);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .featured-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .artikel-text h2 {
+            color: var(--merah);
+            margin: 25px 0 15px;
+            font-size: 1.8rem;
+        }
+        
+        .artikel-text h3 {
+            color: var(--merah);
+            margin: 20px 0 10px;
+            font-size: 1.4rem;
+        }
+        
+        .artikel-text p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .artikel-text ul, .artikel-text ol {
+            margin: 15px 0 15px 30px;
+        }
+        
+        .artikel-text li {
+            margin-bottom: 8px;
+        }
+        
+        .quote {
+            background: var(--abu-muda);
+            border-left: 4px solid var(--merah);
+            padding: 20px;
+            margin: 25px 0;
+            font-style: italic;
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .sidebar-widget {
+            background: var(--putih);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-widget h3 {
+            color: var(--merah);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--abu-muda);
+        }
+        
+        .related-post {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--abu-muda);
+        }
+        
+        .related-post:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .related-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .related-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .related-content h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .related-content a {
+            color: var(--abu-tua);
+            text-decoration: none;
+        }
+        
+        .related-content a:hover {
+            color: var(--merah);
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            background: var(--abu-muda);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--abu-tua);
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .tag:hover {
+            background: var(--merah);
+            color: var(--putih);
+        }
+        
+        .sumber {
+            background: var(--abu-muda);
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+        
+        .sumber h4 {
+            color: var(--merah);
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--merah);
+            color: var(--putih);
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: var(--putih);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0 10px 10px;
+            }
+            
+            .artikel-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>INDONESIA SEHAT</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="materi.html">Materi</a></li>
+                    <li><a href="artikel.html" class="active">Artikel</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Artikel Section -->
+    <section class="artikel-section">
+        <div class="container">
+            <div class="artikel-header">
+                <h1>Strategi Nasional Pencegahan Narkoba di Kalangan Generasi Muda</h1>
+                <div class="meta-info">
+                    <span><i class="far fa-calendar"></i> 15 November 2023</span>
+                    <span><i class="far fa-user"></i> Tim Edukasi BNN</span>
+                    <span><i class="far fa-clock"></i> 8 menit membaca</span>
+                </div>
+            </div>
+            
+            <div class="artikel-content">
+                <div class="main-artikel">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1585435557343-3c1b5d5c316d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Generasi Muda Indonesia">
+                    </div>
+                    
+                    <div class="artikel-text">
+                        <p>Penyalahgunaan narkoba di kalangan generasi muda telah menjadi ancaman serius bagi masa depan bangsa Indonesia. Data terbaru menunjukkan peningkatan yang signifikan dalam jumlah pengguna narkoba dari kalangan remaja dan mahasiswa. Artikel ini akan membahas strategi komprehensif untuk mencegah penyalahgunaan narkoba di kalangan generasi muda.</p>
+                        
+                        <h2>Pendahuluan</h2>
+                        <p>Narkoba tidak hanya merusak kesehatan individu, tetapi juga mengancam stabilitas sosial dan ekonomi bangsa. Generasi muda sebagai penerus bangsa harus dilindungi dari bahaya ini melalui pendekatan yang holistik dan terintegrasi.</p>
+                        
+                        <h2>Strategi Pencegahan Berbasis Sekolah</h2>
+                        <h3>1. Integrasi Materi Anti-Narkoba dalam Kurikulum</h3>
+                        <p>Materi tentang bahaya narkoba harus diintegrasikan dalam mata pelajaran seperti Pendidikan Kewarganegaraan, Biologi, dan Pendidikan Jasmani. Pendekatan ini memastikan siswa mendapatkan informasi yang akurat sejak dini.</p>
+                        
+                        <h3>2. Pelatihan Guru dan Konselor Sekolah</h3>
+                        <p>Guru dan konselor sekolah perlu dilatih untuk mengenali tanda-tanda awal penyalahgunaan narkoba dan memberikan intervensi yang tepat.</p>
+                        
+                        <div class="quote">
+                            "Pencegahan narkoba harus dimulai dari lingkungan terdekat, yaitu keluarga dan sekolah. Kedua institusi ini memegang peran kunci dalam membentuk karakter dan ketahanan diri generasi muda." - Dr. Ahli Psikologi Remaja
+                        </div>
+                        
+                        <h2>Peran Keluarga dalam Pencegahan</h2>
+                        <p>Keluarga sebagai unit terkecil masyarakat memiliki peran strategis dalam pencegahan narkoba:</p>
+                        <ul>
+                            <li>Membangun komunikasi yang terbuka antara orang tua dan anak</li>
+                            <li>Memantau pergaulan dan aktivitas anak</li>
+                            <li>Memberikan contoh perilaku positif</li>
+                            <li>Menciptakan lingkungan rumah yang harmonis</li>
+                        </ul>
+                        
+                        <h2>Program Komunitas dan Masyarakat</h2>
+                        <p>Masyarakat dapat berperan aktif melalui:</p>
+                        <ol>
+                            <li>Pembentukan kelompok pemuda anti narkoba</li>
+                            <li>Kegiatan positif seperti olahraga dan kesenian</li>
+                            <li>Kerjasama dengan aparat penegak hukum</li>
+                            <li>Sistem pelaporan dan pengawasan komunitas</li>
+                        </ol>
+                        
+                        <h2>Peran Teknologi dalam Pencegahan</h2>
+                        <p>Di era digital, teknologi dapat dimanfaatkan untuk:</p>
+                        <ul>
+                            <li>Aplikasi edukasi tentang bahaya narkoba</li>
+                            <li>Platform konseling online</li>
+                            <li>Sosialisasi melalui media sosial</li>
+                            <li>Sistem monitoring dan early warning</li>
+                        </ul>
+                        
+                        <h2>Kesimpulan</h2>
+                        <p>Pencegahan narkoba di kalangan generasi muda memerlukan kerjasama semua pihak - pemerintah, sekolah, keluarga, dan masyarakat. Dengan pendekatan yang komprehensif dan berkelanjutan, kita dapat melindungi generasi muda Indonesia dari ancaman narkoba.</p>
+                        
+                        <div class="sumber">
+                            <h4>Sumber Referensi:</h4>
+                            <p>1. Badan Narkotika Nasional (BNN). (2023). Laporan Tahunan Penyalahgunaan Narkoba di Indonesia.</p>
+                            <p>2. Kementerian Kesehatan RI. (2023). Panduan Pencegahan Narkoba di Sekolah.</p>
+                            <p>3. World Health Organization. (2022). Global Strategy on Drugs and Substance Abuse.</p>
+                            <p>4. Undang-Undang Republik Indonesia No. 35 Tahun 2009 tentang Narkotika.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar">
+                    <div class="sidebar-widget">
+                        <h3>Artikel Terkait</h3>
+                        <div class="related-post">
+                            <div class="related-image">
+                                <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Jenis Narkoba">
+                            </div>
+                            <div class="related-content">
+                                <h4><a href="#">Mengenal Jenis-Jenis Narkoba dan Dampaknya</a></h4>
+                                <span>10 Nov 2023</span>
+                            </div>
+                        </div>
+                        
+                        <div class="related-post">
+                            <div class="related-image">
+                                <img src="https://images.unsplash.com/photo-1589652717521-10c0d092dea9?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Rehabilitasi">
+                            </div>
+                            <div class="related-content">
+                                <h4><a href="#">Proses Rehabilitasi: Dari Detoks hingga Reintegrasi</a></h4>
+                                <span>5 Nov 2023</span>
+                            </div>
+                        </div>
+                        
+                        <div class="related-post">
+                            <div class="related-image">
+                                <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Peran Keluarga">
+                            </div>
+                            <div class="related-content">
+                                <h4><a href="#">Peran Keluarga dalam Pencegahan Narkoba</a></h4>
+                                <span>1 Nov 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3>Kategori</h3>
+                        <div class="tags">
+                            <a href="#" class="tag">Pencegahan</a>
+                            <a href="#" class="tag">Rehabilitasi</a>
+                            <a href="#" class="tag">Edukasi</a>
+                            <a href="#" class="tag">Keluarga</a>
+                            <a href="#" class="tag">Sekolah</a>
+                            <a href="#" class="tag">Hukum</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang Kami</h3>
+                    <p>Komunitas peduli bahaya narkoba untuk Indonesia yang sehat.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>Email: info@indonesiasehat.org</p>
+                    <p>Telepon: (021) 1234-5678</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Tautan Cepat</h3>
+                    <a href="index.html">Beranda</a>
+                    <a href="materi.html">Materi</a>
+                    <a href="artikel.html">Artikel</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Indonesia Sehat Tanpa Narkoba. Semua Hak Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
